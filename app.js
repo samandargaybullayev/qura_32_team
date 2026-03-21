@@ -1,10 +1,10 @@
 const teams = [
-  "Allwood", "Chin Tech FC", "FC Adim", "FC Birdamlik",
-  "FC Elite", "FC Favorit", "FC Kosonsoy", "FC Marjon",
-  "FC Nurobod", "FC Partsezd", "FC Ravnaq", "FC Turan",
-  "FC Winners", "FC Xonobod", "FC Yoshlik", "FC Zenix",
-  "FC Ziyokor", "Mubashshir Avto", "Nam United", "Pov Jivoy FC",
-  "Red Dragons", "Seven Boys", "Tosh Sement", "Usta Tom Markazi"
+  "Royal lion", "X leader", "Ixlos Medical", "Arkan FC",
+  "Bog’ishamol", "FC Dominant", "Obodon", "Kosonsoy City",
+  "SPC Kosonsoy", "Tunkafonchilar", "2-maktab", "Evropatalok",
+  "2002 5-maktab", "Yashil Archa", "Qora Burgut", "1999",
+  "Ashan market", "Kosonsoy Zamon", "Istiqlol FC", "7-maktab",
+  "Kosmos Team", "N1", "N2", "N3"
 ];
 
 const groups = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -21,6 +21,7 @@ let state = {
 
 let selectedTeam = null;
 let autoDownloaded = false;
+let isDrawing = false;
 
 function renderTeams(filter = '') {
   teamList.innerHTML = '';
@@ -38,8 +39,21 @@ function renderGroups() {
   if (groupContainer.children.length === 0) {
     for (const g of groups) {
       const div = document.createElement('div'); div.className = 'group';
+      
+      const headerDiv = document.createElement('div');
+      headerDiv.className = 'group-header';
       const title = document.createElement('h3'); title.textContent = `Guruh ${g}`;
-      div.appendChild(title);
+      headerDiv.appendChild(title);
+      
+      const drawBtn = document.createElement('button');
+      drawBtn.innerHTML = '<i class="fas fa-dice"></i> Qur\'a';
+      drawBtn.className = 'draw-btn';
+      drawBtn.id = `draw-btn-${g}`;
+      drawBtn.addEventListener('click', () => handleRandomDraw(g));
+      headerDiv.appendChild(drawBtn);
+      
+      div.appendChild(headerDiv);
+
       const slotsContainer = document.createElement('div');
       slotsContainer.className = 'slots-container';
       state.groups[g].forEach((team, i) => {
@@ -53,6 +67,16 @@ function renderGroups() {
       groupContainer.appendChild(div);
     }
   }
+
+  for (const g of groups) {
+    const drawBtn = document.getElementById(`draw-btn-${g}`);
+    if (drawBtn) {
+      const full = state.groups[g].every(t => t !== null);
+      drawBtn.disabled = isDrawing || full || state.remaining.length === 0;
+    }
+  }
+
+  if (isDrawing) return;
 
   for (const g of groups) {
     state.groups[g].forEach((team, i) => {
@@ -69,6 +93,7 @@ function renderGroups() {
 }
 
 function handleSlotClick(group, index) {
+  if (isDrawing) return;
   const current = state.groups[group][index];
   if (current) {
     state.groups[group][index] = null;
@@ -80,6 +105,47 @@ function handleSlotClick(group, index) {
     selectedTeam = null;
   }
   renderTeams(teamSearch.value); renderGroups();
+}
+
+function handleRandomDraw(group) {
+  if (isDrawing) return;
+  const emptyIndex = state.groups[group].indexOf(null);
+  if (emptyIndex === -1) return; // Full
+  if (state.remaining.length === 0) return; // No teams left
+
+  isDrawing = true;
+  renderGroups(); // Update buttons state to disabled
+
+  const randomIndex = Math.floor(Math.random() * state.remaining.length);
+  const pickedTeam = state.remaining[randomIndex];
+  
+  const slot = document.getElementById(`slot-${group}-${emptyIndex}`);
+  slot.classList.add('filled');
+  
+  let ticks = 0;
+  const maxTicks = 20;
+  let intervalTime = 50;
+
+  function tick() {
+    const randomDisplay = teams[Math.floor(Math.random() * teams.length)];
+    slot.textContent = randomDisplay;
+    
+    ticks++;
+    if (ticks < maxTicks) {
+      intervalTime += Math.floor(ticks * 1.5);
+      setTimeout(tick, intervalTime);
+    } else {
+      state.groups[group][emptyIndex] = pickedTeam;
+      state.remaining.splice(randomIndex, 1);
+      
+      selectedTeam = null; 
+      isDrawing = false;
+      renderTeams(teamSearch.value);
+      renderGroups();
+    }
+  }
+  
+  tick();
 }
 
 function checkAutoDownload() {
@@ -104,6 +170,7 @@ function exportExcel() {
 }
 
 function resetAll() {
+  if (isDrawing) return;
   if (confirm("Barchasini tozalash?")) {
     state = { remaining: [...teams], groups: Object.fromEntries(groups.map(g => [g, [null, null, null, null]])) };
     autoDownloaded = false;

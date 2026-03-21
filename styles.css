@@ -184,14 +184,49 @@ main {
   box-sizing: border-box;
 }
 
-.group h3 {
-  text-align: center;
-  margin: 0 0 10px 0;
-  font-size: 28px;
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.group-header h3 {
+  text-align: left;
+  margin: 0;
+  font-size: 24px;
   font-family: var(--font-display);
   color: var(--secondary);
   text-transform: uppercase;
-  letter-spacing: 4px;
+  letter-spacing: 2px;
+}
+
+.draw-btn {
+  background: linear-gradient(135deg, var(--accent), #4a148c);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: 0.3s;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.draw-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(130, 87, 255, 0.5);
+}
+
+.draw-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 .slots-container {
