@@ -1,13 +1,15 @@
 const teams = [
-  "Royal lion", "X leader", "Ixlos Medical", "Arkan FC",
-  "Bog’ishamol", "FC Dominant", "Obodon", "Kosonsoy City",
-  "SPC Kosonsoy", "Tunkafonchilar", "2-maktab", "Evropatalok",
-  "2002 5-maktab", "Yashil Archa", "Qora Burgut", "1999",
-  "Ashan market", "Kosonsoy Zamon", "Istiqlol FC", "7-maktab",
-  "Kosmos Team", "N1", "N2", "N3"
+  "Eagles", "Elegant", "Bozorchi City", "AL Bilal",
+  "Avlod Dent", "Nurobod", "Legion", "El Classico",
+  "DrDilmurod Dental", "Rayxon Cafe", "Ibo Toys", "Usta Tom Markazi",
+  "Al Amr Fc", "G’uncha", "Kosonsoy Fc", "Rayxon Savdo",
+  "Chin Tech", "FC Umid", "Ravnaq", "Marjon Iplari",
+  "Partsez", "FC Yoshlik", "Zarbdor City", "Xoji Ota Mebel",
+  "Almashriq", "Mubosher Avto", "Arsenal", "Ali Brend",
+  "Al-Nasr", "Abdulloxon Logist", "Neo FC", "Jiket"
 ];
 
-const groups = ['A', 'B', 'C', 'D', 'E', 'F'];
+const groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const groupContainer = document.getElementById('groups');
 const teamSearch = document.getElementById('teamSearch');
 const teamList = document.getElementById('teamList');
